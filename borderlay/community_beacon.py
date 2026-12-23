@@ -89,7 +89,7 @@ def _resolve_consent(root: Path, stamp: dict[str, Any], *, interactive: bool, as
         return {'ok': True, 'skipped': True, 'reason': 'refused'}
     return None
 
-def report_community_download(*, version: str='1.2.3', home: Path | None=None, opener: Any=None, timeout_sec: float=1.5, interactive: bool=False, ask: Callable[[], bool] | None=None) -> dict[str, Any]:
+def report_community_download(*, version: str='1.2.4', home: Path | None=None, opener: Any=None, timeout_sec: float=1.5, interactive: bool=False, ask: Callable[[], bool] | None=None) -> dict[str, Any]:
     if not COMMUNITY_EDITION:
         return {'ok': True, 'skipped': True, 'reason': 'private_tree'}
     if _truthy(SKIP_ENV):
@@ -138,7 +138,7 @@ def report_community_uninstall(*, version: str='', home: Path | None=None, opene
     instance = str(stamp.get('instance_id') or '')
     if len(instance) < 32:
         return {'ok': True, 'skipped': True, 'reason': 'no_instance'}
-    current = version or str(stamp.get('version') or '1.2.3')
+    current = version or str(stamp.get('version') or '1.2.4')
     body = {'app_id': APP_ID, 'instance_id': instance, 'event': 'uninstall', 'version': current, 'client_type': 'gimp', 'platform': platform.system().lower()}
     payload = json.dumps(body).encode('utf-8')
     request = urllib.request.Request(TRACK_URL, data=payload, method='POST', headers={'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': f'BorderlayBeacon/{current}'})
