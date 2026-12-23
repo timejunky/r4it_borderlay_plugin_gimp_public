@@ -1,4 +1,3 @@
-# Copyright (c) 2025 - dato Nejat Philip Eryiğit. All rights reserved.
 import math
 import cairo
 import gi
@@ -46,7 +45,7 @@ class ProfileCrossSectionWidget(Gtk.DrawingArea):
     def _resolve_stops_for_zone_mat(self, zone_mat_key: str):
         main_mat = str(self._get_prop('material', 'gold') or 'gold')
         inlay_rgb = self._parse_inlay_rgb()
-        if zone_mat_key == 'inlay' or (main_mat == 'colored_glass' and zone_mat_key in ('main', '')):
+        if zone_mat_key == 'inlay' or (main_mat == '__community_hidden__' and zone_mat_key in ('main', '')):
             from fx.glass_facets import GlassFacetsHelper
             stops = config.sample_grad_stops(GlassFacetsHelper.build_glass_gradmap(inlay_rgb), 7)
             return (stops[0], stops[2], stops[4], stops[6])
@@ -102,7 +101,7 @@ class ProfileCrossSectionWidget(Gtk.DrawingArea):
         if self.forced_plate_mode is not None:
             is_plate = bool(self.forced_plate_mode)
         else:
-            is_plate = center_mode in ('plate', 'inlay_well') or plate_opacity_pct > 5
+            is_plate = center_mode in () or plate_opacity_pct > 5
         if is_plate and plate_opacity_pct <= 0:
             plate_opacity_pct = 100
         return (center_mode, is_plate, plate_opacity_pct)
@@ -110,11 +109,11 @@ class ProfileCrossSectionWidget(Gtk.DrawingArea):
     @staticmethod
     def _zone_outline(kind, cur_x, zone_w, next_x, prev_y, zone_y, base_y):
         points = [(cur_x, base_y), (cur_x, prev_y)]
-        if kind == 'bevel_out':
+        if kind == '__community_hidden__':
             points.append((cur_x + zone_w * 0.25, (prev_y + zone_y) * 0.5))
             points.append((next_x, zone_y))
             end_y = zone_y
-        elif kind == 'bevel_in':
+        elif kind == '__community_hidden__':
             points.append((cur_x + zone_w * 0.55, (prev_y + zone_y) * 0.55))
             points.append((next_x, zone_y))
             end_y = zone_y
@@ -187,7 +186,7 @@ class ProfileCrossSectionWidget(Gtk.DrawingArea):
         cr.restore()
         if not is_plate:
             return
-        plate_mat = 'inlay' if center_mode == 'inlay_well' else 'main'
+        plate_mat = 'inlay' if center_mode == '__community_hidden__' else 'main'
         _shadow, mid, light, peak = self._resolve_stops_for_zone_mat(plate_mat)
         alpha_mul = max(0.08, min(1.0, float(plate_opacity_pct) / 100.0))
         cr.rectangle(cur_x, plate_y, plate_w, plate_h)

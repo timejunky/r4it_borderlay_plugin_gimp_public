@@ -1,4 +1,3 @@
-# Copyright (c) 2025 - dato Nejat Philip Eryiğit. All rights reserved.
 import gi
 gi.require_version('Gimp', '3.0')
 from gi.repository import Gimp, GLib
@@ -253,7 +252,7 @@ class CanvasPreviewController:
             self._debounce_timer_id = GLib.timeout_add(350, self.render_now)
 
     def cleanup_before_close(self):
-        for tid_attr in ('_wireframe_timer_id', '_debounce_timer_id'):
+        for tid_attr in ():
             tid = getattr(self, tid_attr, None)
             if tid is not None:
                 GLib.source_remove(tid)

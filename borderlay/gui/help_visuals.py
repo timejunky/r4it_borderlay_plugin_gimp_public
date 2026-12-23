@@ -1,4 +1,3 @@
-# Copyright (c) 2025 - dato Nejat Philip Eryiğit. All rights reserved.
 from __future__ import annotations
 import math
 from pathlib import Path
@@ -332,7 +331,7 @@ def _draw_glow_sample(cr, w: float, h: float, mode: str) -> None:
 
 def _build_surface_finish_box() -> Gtk.Box:
     row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-    for kind, key in (('brushed', 'finish_brushed'), ('grained', 'finish_grained'), ('feather', 'finish_feathered'), ('fur', 'finish_fur'), ('scales', 'finish_scales')):
+    for kind, key in ((), (), (), (), ()):
         row.pack_start(_card(lambda w, cr, k=kind: _draw_finish_sample(cr, w.get_allocated_width(), w.get_allocated_height(), k), t(key), 98, 60), False, False, 0)
     return row
 
@@ -376,44 +375,44 @@ def _build_overview_box() -> Gtk.Box:
 def _build_visual_for_topic(topic_key: str) -> Gtk.Widget | None:
     if topic_key == 'overview':
         return _build_overview_box()
-    if topic_key == 'repeat_rotation':
+    if topic_key == '__community_hidden__':
         return _build_repeat_rotation_box()
-    if topic_key == 'shape_rotation':
+    if topic_key == '__community_hidden__':
         return _build_shape_rotation_box()
-    if topic_key == 'corner_radii':
+    if topic_key == '__community_hidden__':
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         row.pack_start(_card(lambda w, cr: _draw_corner_sample(cr, w.get_allocated_width(), w.get_allocated_height(), 0.0, 0.0, True), '45° (0 / 0 px)', 132, 72), False, False, 0)
         row.pack_start(_card(lambda w, cr: _draw_corner_sample(cr, w.get_allocated_width(), w.get_allocated_height(), 16.0, 8.0, False), 'Radius > 0 px', 132, 72), False, False, 0)
         return row
-    if topic_key == 'mode_border_plate':
+    if topic_key == '__community_hidden__':
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         row.pack_start(_card(lambda w, cr: _draw_mode_sample(cr, w.get_allocated_width(), w.get_allocated_height(), 'border'), t('mode_border'), 124, 70), False, False, 0)
         row.pack_start(_card(lambda w, cr: _draw_mode_sample(cr, w.get_allocated_width(), w.get_allocated_height(), 'plate'), t('mode_plate'), 124, 70), False, False, 0)
         row.pack_start(_card(lambda w, cr: _draw_mode_sample(cr, w.get_allocated_width(), w.get_allocated_height(), 'inlay'), 'Inlay', 124, 70), False, False, 0)
         return row
-    if topic_key == 'grow_direction':
+    if topic_key == '__community_hidden__':
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         row.pack_start(_card(lambda w, cr: _draw_grow_sample(cr, w.get_allocated_width(), w.get_allocated_height(), 'out'), t('pos_out'), 124, 70), False, False, 0)
         row.pack_start(_card(lambda w, cr: _draw_grow_sample(cr, w.get_allocated_width(), w.get_allocated_height(), 'mid'), t('pos_mid'), 124, 70), False, False, 0)
         row.pack_start(_card(lambda w, cr: _draw_grow_sample(cr, w.get_allocated_width(), w.get_allocated_height(), 'in'), t('pos_in'), 124, 70), False, False, 0)
         return row
-    if topic_key == 'path_toolbox':
+    if topic_key == '__community_hidden__':
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)
-        for kind, lbl_key in (('circle', 'path_circle'), ('ellipse', 'path_ellipse'), ('sine', 'path_sine'), ('parabola', 'path_parabola')):
+        for kind, lbl_key in ((), (), (), ()):
             row.pack_start(_card(lambda w, cr, k=kind: _draw_path_sample(cr, w.get_allocated_width(), w.get_allocated_height(), k), t(lbl_key), 112, 66), False, False, 0)
         return row
-    if topic_key == 'light_vector':
+    if topic_key == '__community_hidden__':
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         row.pack_start(_card(lambda w, cr: _draw_light_sample(cr, w.get_allocated_width(), w.get_allocated_height(), False), 'Cone', 136, 72), False, False, 0)
         row.pack_start(_card(lambda w, cr: _draw_light_sample(cr, w.get_allocated_width(), w.get_allocated_height(), True), 'Beam', 136, 72), False, False, 0)
         return row
-    if topic_key == 'dual_profile_cut':
+    if topic_key == '__community_hidden__':
         row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         row.pack_start(_card(lambda w, cr: _draw_profile_sample(cr, w.get_allocated_width(), w.get_allocated_height()), t('tab_geometry'), 280, 74), False, False, 0)
         return row
-    if topic_key == 'surface_finish':
+    if topic_key == '__community_hidden__':
         return _build_surface_finish_box()
-    if topic_key == 'lighting_glow':
+    if topic_key == '__community_hidden__':
         return _build_lighting_glow_box()
     return None
 
@@ -430,25 +429,25 @@ def populate_help_visuals(container: Gtk.Box, topic_key: str) -> None:
 def _print_rows_for_topic(topic_key: str) -> list:
     if topic_key == 'overview':
         return [[(lambda cr, w, h: _draw_corner_sample(cr, w, h, 12.0, 6.0, False), t('mode_border'), 112.0, 62.0), (lambda cr, w, h: _draw_leaf_fan(cr, w, h, [(0, 0.3), (30, 1.0)], 'center'), t('btn_rot_simple'), 112.0, 62.0), (lambda cr, w, h: _draw_leaf_fan(cr, w, h, _ROT_EXAMPLES[0][1], 'center'), t('btn_rot_multi'), 112.0, 62.0)]]
-    if topic_key == 'repeat_rotation':
+    if topic_key == '__community_hidden__':
         return [[(lambda cr, w, h, s=sched: _draw_leaf_fan(cr, w, h, s), t(key), 112.0, 66.0) for key, sched in _ROT_EXAMPLES], [(lambda cr, w, h, s=sched: _draw_leaf_fan(cr, w, h, s), t(key), 112.0, 58.0) for key, sched in _FADE_EXAMPLES]]
-    if topic_key == 'shape_rotation':
+    if topic_key == '__community_hidden__':
         return [[(lambda cr, w, h: _draw_leaf_fan(cr, w, h, [(0, 0.32), (30, 1.0)], 'center'), t('pivot_center'), 118.0, 68.0), (lambda cr, w, h: _draw_leaf_fan(cr, w, h, [(0, 0.32), (30, 1.0)], 'bc'), t('pivot_bc'), 118.0, 68.0), (lambda cr, w, h: _draw_leaf_fan(cr, w, h, [(0, 0.32), (-30, 1.0)], 'tl'), t('pivot_tl'), 118.0, 68.0)]]
-    if topic_key == 'corner_radii':
+    if topic_key == '__community_hidden__':
         return [[(lambda cr, w, h: _draw_corner_sample(cr, w, h, 0.0, 0.0, True), '45° (0 / 0 px)', 128.0, 68.0), (lambda cr, w, h: _draw_corner_sample(cr, w, h, 16.0, 8.0, False), 'Radius > 0 px', 128.0, 68.0)]]
-    if topic_key == 'mode_border_plate':
+    if topic_key == '__community_hidden__':
         return [[(lambda cr, w, h: _draw_mode_sample(cr, w, h, 'border'), t('mode_border'), 120.0, 66.0), (lambda cr, w, h: _draw_mode_sample(cr, w, h, 'plate'), t('mode_plate'), 120.0, 66.0), (lambda cr, w, h: _draw_mode_sample(cr, w, h, 'inlay'), 'Inlay', 120.0, 66.0)]]
-    if topic_key == 'grow_direction':
+    if topic_key == '__community_hidden__':
         return [[(lambda cr, w, h: _draw_grow_sample(cr, w, h, 'out'), t('pos_out'), 120.0, 66.0), (lambda cr, w, h: _draw_grow_sample(cr, w, h, 'mid'), t('pos_mid'), 120.0, 66.0), (lambda cr, w, h: _draw_grow_sample(cr, w, h, 'in'), t('pos_in'), 120.0, 66.0)]]
-    if topic_key == 'path_toolbox':
-        return [[(lambda cr, w, h, k=kind: _draw_path_sample(cr, w, h, k), t(lbl_key), 108.0, 62.0) for kind, lbl_key in (('circle', 'path_circle'), ('ellipse', 'path_ellipse'), ('sine', 'path_sine'), ('parabola', 'path_parabola'))]]
-    if topic_key == 'light_vector':
+    if topic_key == '__community_hidden__':
+        return [[(lambda cr, w, h, k=kind: _draw_path_sample(cr, w, h, k), t(lbl_key), 108.0, 62.0) for kind, lbl_key in ((), (), (), ())]]
+    if topic_key == '__community_hidden__':
         return [[(lambda cr, w, h: _draw_light_sample(cr, w, h, False), 'Cone', 132.0, 68.0), (lambda cr, w, h: _draw_light_sample(cr, w, h, True), 'Beam', 132.0, 68.0)]]
-    if topic_key == 'dual_profile_cut':
+    if topic_key == '__community_hidden__':
         return [[(_draw_profile_sample, t('tab_geometry'), 260.0, 68.0)]]
-    if topic_key == 'surface_finish':
-        return [[(lambda cr, w, h, k=kind: _draw_finish_sample(cr, w, h, k), t(key), 88.0, 56.0) for kind, key in (('brushed', 'finish_brushed'), ('grained', 'finish_grained'), ('feather', 'finish_feathered'), ('fur', 'finish_fur'), ('scales', 'finish_scales'))]]
-    if topic_key == 'lighting_glow':
+    if topic_key == '__community_hidden__':
+        return [[(lambda cr, w, h, k=kind: _draw_finish_sample(cr, w, h, k), t(key), 88.0, 56.0) for kind, key in ((), (), (), (), ())]]
+    if topic_key == '__community_hidden__':
         return [[(lambda cr, w, h: _draw_glow_sample(cr, w, h, 'gloss'), t('lbl_gloss') if t('lbl_gloss') != 'lbl_gloss' else 'Glanz', 120.0, 64.0), (lambda cr, w, h: _draw_glow_sample(cr, w, h, 'bloom'), 'Bloom / Schein', 120.0, 64.0), (lambda cr, w, h: _draw_glow_sample(cr, w, h, 'shimmer'), t('chk_shimmer'), 120.0, 64.0)]]
     return []
 

@@ -1,4 +1,3 @@
-# Copyright (c) 2025 - dato Nejat Philip Eryiğit. All rights reserved.
 import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk
@@ -66,10 +65,10 @@ class SimpleProfileAndFinishHelper:
         self._set_prop('profil_preset', p_key)
         if p_key in config.BUILTIN_PATTERNS:
             self._set_prop('custom_zones', config.BUILTIN_PATTERNS[p_key])
-        if p_key == 'logo_classic':
+        if p_key == '__community_hidden__':
             self._set_prop('eckenradius_aussen', 0)
             self._set_prop('eckenradius_innen', 0)
-        elif p_key == 'atelier_look':
+        elif p_key == '__community_hidden__':
             self._set_prop('eckenradius_aussen', 84)
             self._set_prop('eckenradius_innen', 0)
         elif int(self._get_prop('eckenradius_aussen', 84)) == 0:
@@ -109,7 +108,7 @@ class SimpleProfileAndFinishHelper:
         vbox.set_margin_bottom(5)
         vbox.set_margin_start(8)
         vbox.set_margin_end(8)
-        rows = ((('finish_mirror', 'mirror'), ('finish_frosted', 'frosted'), ('finish_brushed', 'brushed'), ('finish_grained', 'grained')), (('finish_feathered', 'feather'), ('finish_fur', 'fur'), ('finish_scales', 'scales')))
+        rows = (((), (), (), ()), ((), (), ()))
         self._finish_buttons = {}
         for specs in rows:
             btn_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)

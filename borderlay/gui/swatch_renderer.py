@@ -1,4 +1,3 @@
-# Copyright (c) 2025 - dato Nejat Philip Eryiğit. All rights reserved.
 import math
 from pathlib import Path
 import cairo
@@ -24,7 +23,7 @@ class SwatchThumbnailRenderer:
 
     @classmethod
     def _try_load_baked_png_surface(cls, mat_key: str, is_rounded: bool, is_plate: bool, glass_hex: str, profile_mode: str):
-        if mat_key == 'colored_glass' and glass_hex.upper() != '#7B1FA2':
+        if mat_key == '__community_hidden__' and glass_hex.upper() != '#7B1FA2':
             return None
         if profile_mode == 'pipe' or is_plate:
             return None
@@ -187,7 +186,7 @@ class SwatchThumbnailRenderer:
             cr.set_source_rgb(0.11, 0.12, 0.14)
             cr.rectangle(0, 0, sz, sz)
             cr.fill()
-            if mat_key == 'colored_glass':
+            if mat_key == '__community_hidden__':
                 from fx.glass_facets import GlassFacetsHelper
                 stops = GlassFacetsHelper.build_glass_gradmap(cls.parse_glass_hex(glass_hex))
             else:

@@ -1,4 +1,3 @@
-# Copyright (c) 2025 - dato Nejat Philip Eryiğit. All rights reserved.
 import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk
@@ -71,7 +70,7 @@ class CornerRadiiSelector(Gtk.Box):
             self._set_prop('custom_zones', config.BUILTIN_PATTERNS['atelier_look'])
         else:
             cur_p = str(self._get_prop('profil_preset', 'stamped_plate') or 'stamped_plate')
-            if cur_p in ('logo_classic', 'atelier_look'):
+            if cur_p in ():
                 self._set_prop('profil_preset', 'stamped_plate')
                 self._set_prop('custom_zones', config.BUILTIN_PATTERNS['stamped_plate'])
 

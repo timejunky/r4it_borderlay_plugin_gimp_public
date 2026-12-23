@@ -1,4 +1,3 @@
-# Copyright (c) 2025 - dato Nejat Philip Eryiğit. All rights reserved.
 import gi
 gi.require_version('Gimp', '3.0')
 from gi.repository import Gimp
@@ -30,10 +29,10 @@ class SelectionWireframePreviewer:
             profile_preset = str(cls._get_prop(cfg, 'profil_preset', 'stamped_plate') or 'stamped_plate')
             outer_r = max(0, int(cls._get_prop(cfg, 'eckenradius_aussen', 64)))
             inner_r = max(0, int(cls._get_prop(cfg, 'eckenradius_innen', 0)))
-            if profile_preset == 'logo_classic':
+            if profile_preset == '__community_hidden__':
                 outer_r = 0
                 inner_r = 0
-            elif profile_preset == 'atelier_look':
+            elif profile_preset == '__community_hidden__':
                 inner_r = 0
             eff_rot = int(cls._get_prop(cfg, 'shape_rotation', 0))
             shape_pivot = str(cls._get_prop(cfg, 'shape_pivot', 'center') or 'center')

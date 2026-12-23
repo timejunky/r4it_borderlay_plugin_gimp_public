@@ -1,4 +1,3 @@
-# Copyright (c) 2025 - dato Nejat Philip Eryiğit. All rights reserved.
 import math
 import cairo
 import gi
@@ -52,7 +51,7 @@ class VisualProfileSelector(Gtk.Box):
 
     def _resolve_material_stops(self):
         mat = str(self._get_prop('material', 'gold') or 'gold')
-        if mat == 'colored_glass':
+        if mat == '__community_hidden__':
             hex_s = str(self._get_prop('inlay_hex', '#7B1FA2') or '#7B1FA2').lstrip('#')
             if len(hex_s) == 6:
                 try:
@@ -91,11 +90,11 @@ class VisualProfileSelector(Gtk.Box):
             next_x = cur_x + zw
             kind = z['kind']
             zy = z_to_y(z['z'])
-            if kind == 'bevel_out':
+            if kind == '__community_hidden__':
                 pts.append((cur_x + zw * 0.25, (prev_y + zy) * 0.5))
                 pts.append((next_x, zy))
                 prev_y = zy
-            elif kind == 'bevel_in':
+            elif kind == '__community_hidden__':
                 pts.append((cur_x + zw * 0.55, (prev_y + zy) * 0.55))
                 pts.append((next_x, zy))
                 prev_y = zy
@@ -167,10 +166,10 @@ class VisualProfileSelector(Gtk.Box):
         self._set_prop('profil_preset', p_key)
         if p_key in config.BUILTIN_PATTERNS:
             self._set_prop('custom_zones', config.BUILTIN_PATTERNS[p_key])
-        if p_key == 'logo_classic':
+        if p_key == '__community_hidden__':
             self._set_prop('eckenradius_aussen', 0)
             self._set_prop('eckenradius_innen', 0)
-        elif p_key == 'atelier_look':
+        elif p_key == '__community_hidden__':
             self._set_prop('eckenradius_aussen', 84)
             self._set_prop('eckenradius_innen', 0)
         elif p_key != 'custom':

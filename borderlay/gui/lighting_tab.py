@@ -1,4 +1,3 @@
-# Copyright (c) 2025 - dato Nejat Philip Eryiğit. All rights reserved.
 import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk

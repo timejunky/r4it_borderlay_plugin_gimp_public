@@ -1,4 +1,3 @@
-# Copyright (c) 2025 - dato Nejat Philip Eryiğit. All rights reserved.
 from __future__ import annotations
 import html
 import re
@@ -259,7 +258,7 @@ def _help_blocks() -> list:
         if detail:
             blocks.append(('p', detail))
         blocks.append(('gap', ''))
-    blocks.append(('qr_links', ''))
+    blocks.append(())
     return blocks
 
 def _print_scale(context) -> float:
@@ -426,7 +425,7 @@ def _layout_print_pages(cr, context, scale: float, face) -> list:
             vis_h = help_visual_height_pt(text) * scale
             if vis_h > 0:
                 y = _place_block_item(pages, 'visual', text, vis_h, y - body_pt * 0.45 * scale, top_start, bottom, body_pt * 1.15 * scale)
-        elif kind == 'qr_links':
+        elif kind == '__community_hidden__':
             y = _place_block_item(pages, 'qr_links', '', _qr_block_height_pt() * scale, y, top_start, bottom, 0.0)
         else:
             y = _layout_text_block(cr, pages, y, top_start, bottom, width, sizes[kind] * scale, kind != 'p' or body_bold, text, family, slant)
@@ -510,7 +509,7 @@ def print_help_document(parent, font_name: str) -> None:
                 draw_help_visual_print(cr, topic_key, 0.0, y, page_w, scale, family, slant)
                 cr.set_source_rgb(0, 0, 0)
                 continue
-            if tag == 'qr_links':
+            if tag == '__community_hidden__':
                 _tag, _unused, _qh, y = item
                 _draw_qr_links_block(cr, y, page_w, scale, face)
                 cr.set_source_rgb(0, 0, 0)

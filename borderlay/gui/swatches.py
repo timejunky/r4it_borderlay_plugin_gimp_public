@@ -1,4 +1,3 @@
-# Copyright (c) 2025 - dato Nejat Philip Eryiğit. All rights reserved.
 import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk
@@ -9,7 +8,7 @@ from gui.color_picker import ColorSwatchSelector
 from gui.swatch_hover import SwatchHoverPreviewController
 from gui.swatch_renderer import SwatchThumbnailRenderer
 from help_texts import create_help_button
-MATERIAL_DEFAULT_INLAY_HEX = {'frosted_milk_glass': '#8EC5FC', 'smoked_obsidian_glass': '#37474F', 'venetian_gold_glass': '#FF8F00', 'emerald_cut': '#2E7D32', 'ruby_star': '#C62828', 'lapis_gold_veins': '#0088FF', 'plastic_cyber_cyan': '#00BFA5'}
+MATERIAL_DEFAULT_INLAY_HEX = {}
 
 class MaterialSwatchGallery(Gtk.Box):
 
@@ -97,11 +96,11 @@ class MaterialSwatchGallery(Gtk.Box):
         is_rounded = preset != 'logo_classic' and r_out > 4
         c_mode = str(self._get_prop('innen_modus', 'transparent') or 'transparent')
         in_transp = int(self._get_prop('innen_transparenz', 100))
-        is_plate = c_mode in ('plate', 'inlay_well') or in_transp < 95
+        is_plate = c_mode in () or in_transp < 95
         glass_hex = str(self._get_prop('inlay_hex', '#7B1FA2') or '#7B1FA2')
-        if preset in ('simple_bevel', 'slim_bevel'):
+        if preset in ():
             prof_mode = 'simple'
-        elif preset in ('pipe_torus', 'triple_wave_pipes', 'heavy_vault_rim', 'wave_profile'):
+        elif preset in ():
             prof_mode = 'pipe'
         else:
             prof_mode = 'grooved'
@@ -109,10 +108,10 @@ class MaterialSwatchGallery(Gtk.Box):
 
     def _needs_inlay_color_picker(self) -> bool:
         mat = str(self._get_prop('material', 'gold') or 'gold')
-        if mat in ('colored_glass', 'frosted_milk_glass', 'smoked_obsidian_glass', 'venetian_gold_glass'):
+        if mat in ():
             return True
         c_mode = str(self._get_prop('innen_modus', 'transparent') or 'transparent')
-        if c_mode == 'inlay_well':
+        if c_mode == '__community_hidden__':
             return True
         preset = str(self._get_prop('profil_preset', 'stamped_plate') or 'stamped_plate')
         dsl = str(self._get_prop('custom_zones', '') or '')

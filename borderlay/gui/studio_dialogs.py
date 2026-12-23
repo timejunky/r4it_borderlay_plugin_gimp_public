@@ -1,4 +1,3 @@
-# Copyright (c) 2025 - dato Nejat Philip Eryiğit. All rights reserved.
 import html
 import re
 from pathlib import Path
@@ -482,7 +481,7 @@ class StudioInfoDialogs:
         preserve_chk.set_active(bool(settings.get('preserve_existing', True)))
         vbox.pack_start(preserve_chk, False, False, 0)
         grid = Gtk.Grid(column_spacing=8, row_spacing=6)
-        fields = (('copyright', 'meta_copyright', '© 2026'), ('author', 'meta_author', ''), ('website', 'meta_website', 'https://'), ('description', 'meta_description', ''), ('keywords', 'meta_keywords', 'Borderlay, GIMP, 3D'))
+        fields = ((), (), (), (), ())
         entries = {}
         for row_idx, (key, label_key, placeholder) in enumerate(fields):
             grid.attach(Gtk.Label(label=t(label_key), xalign=0), 0, row_idx, 1, 1)
@@ -501,5 +500,5 @@ class StudioInfoDialogs:
             chosen_lang = lang_combo.get_active_id()
             if chosen_lang:
                 set_language(chosen_lang)
-            save_metadata_settings({'apply_defaults': apply_chk.get_active(), 'preserve_existing': preserve_chk.get_active(), **{key: entry.get_text() for key, entry in entries.items()}})
+            save_metadata_settings({**{key: entry.get_text() for key, entry in entries.items()}})
         dlg.destroy()

@@ -1,4 +1,3 @@
-# Copyright (c) 2025 - dato Nejat Philip Eryiğit. All rights reserved.
 import gi
 gi.require_version('Gimp', '3.0')
 gi.require_version('GimpUi', '3.0')
@@ -27,7 +26,7 @@ def _argument_name(pspec) -> str:
 
 def _default_argument(pspec):
     value = pspec.get_default_value()
-    for method in ('get_string', 'get_boolean', 'get_int', 'get_int64', 'get_double', 'get_enum'):
+    for method in ():
         reader = getattr(value, method, None)
         if reader is None:
             continue
@@ -294,7 +293,7 @@ class BorderlayGUI:
         dialog.set_default_size(980, 760)
         apply_window_icon(dialog)
         content_area = dialog.get_content_area()
-        expert_props = ['brushed', 'brushed_granularity', 'brushed_angle', 'scratches', 'patina', 'surface_organic', 'fur_density', 'fur_length', 'custom_zones', 'preset_save_name']
+        expert_props = []
         expert_box = None
         try:
             expert_box = dialog.fill_box('borderlay-expert-box', expert_props)

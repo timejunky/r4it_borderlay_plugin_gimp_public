@@ -1,4 +1,3 @@
-# Copyright (c) 2025 - dato Nejat Philip Eryiğit. All rights reserved.
 import json
 import os
 import gi
@@ -6,7 +5,7 @@ gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk
 import config
 MATERIAL_PRESETS_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'user_material_presets.json')
-MATERIAL_CATEGORIES = {'all': ('Alle Kategorien', tuple(config.METAL_LABELS.keys())), 'warm_metals': ('Edel- & Buntmetalle (Gold, Kupfer, Bronze)', ('gold', 'bronze', 'messing')), 'white_metals': ('Weißmetalle & Spiegelchrom', ('aluminium', 'silber')), 'wood_leather': ('Edelholz & Naturstoffe (Kirschbaum, Nussbaum, Leder)', ()), 'glass': ('Kristall- & Milchglas', ())}
+MATERIAL_CATEGORIES = {'all': ('Alle Kategorien', tuple(config.METAL_LABELS.keys())), 'glass': ('Kristall- & Milchglas', ())}
 BUILTIN_MATERIAL_TEMPLATES = {}
 
 class MaterialBrowserPanel(Gtk.Box):
@@ -192,7 +191,7 @@ class MaterialBrowserPanel(Gtk.Box):
                     all_tpl = json.load(f)
             except Exception:
                 all_tpl = {}
-        all_tpl[key] = {'label': f'User: {raw_name}', 'material': self._get_prop('material', 'gold'), 'glanz': self._get_prop('glanz', 85), 'fasenkontrast': self._get_prop('fasenkontrast', 85), 'brushed': self._get_prop('brushed', False), 'brushed_granularity': self._get_prop('brushed_granularity', 30), 'brushed_angle': self._get_prop('brushed_angle', -1), 'fur_density': self._get_prop('fur_density', 72), 'fur_length': self._get_prop('fur_length', 61), 'finish_mode': self._get_prop('finish_mode', ''), 'patina': self._get_prop('patina', 0), 'scratches': self._get_prop('scratches', 0), 'surface_organic': self._get_prop('surface_organic', ''), 'luxus': self._get_prop('luxus', True)}
+        all_tpl[key] = {'label': f'User: {raw_name}', 'material': self._get_prop('material', 'gold'), 'glanz': self._get_prop('glanz', 85), 'fasenkontrast': self._get_prop('fasenkontrast', 85), 'brushed': self._get_prop('brushed', False), 'patina': self._get_prop('patina', 0), 'scratches': self._get_prop('scratches', 0), 'luxus': self._get_prop('luxus', True)}
         try:
             with open(MATERIAL_PRESETS_FILE, 'w', encoding='utf-8') as f:
                 json.dump(all_tpl, f, indent=2, ensure_ascii=False)

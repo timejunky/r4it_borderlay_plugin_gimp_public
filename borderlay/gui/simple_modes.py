@@ -1,4 +1,3 @@
-# Copyright (c) 2025 - dato Nejat Philip Eryiğit. All rights reserved.
 import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk
@@ -24,7 +23,7 @@ class SimpleModeController(Gtk.Box):
         self.light_auto_chk = None
         self.finish_helper = SimpleProfileAndFinishHelper(self.cfg, on_change_callback=self._on_subbox_changed)
         shape_mode = get_active_shape_mode()
-        badge_key = {'rectangular': 'badge_rectangular', 'circular': 'badge_circular', 'circle_1_1': 'badge_circular', 'leaf': 'badge_leaf', 'freeform': 'badge_freeform'}.get(shape_mode, 'badge_rectangular')
+        badge_key = {'rectangular': 'badge_rectangular', 'circular': 'badge_circular', 'leaf': 'badge_leaf', 'freeform': 'badge_freeform'}.get(shape_mode, 'badge_rectangular')
         shape_badge = t(badge_key)
         mode_frame = Gtk.Frame()
         mode_hdr = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)

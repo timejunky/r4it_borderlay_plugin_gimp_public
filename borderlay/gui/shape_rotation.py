@@ -1,4 +1,3 @@
-# Copyright (c) 2025 - dato Nejat Philip Eryiğit. All rights reserved.
 import gi
 gi.require_version('Gdk', '3.0')
 gi.require_version('Gtk', '3.0')
@@ -39,7 +38,7 @@ class ShapeRotationSelector(Gtk.Box):
         box.set_margin_start(10)
         box.set_margin_end(10)
         wish_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
-        for wish, key in (('simple', 'btn_rot_simple'),):
+        for wish, key in ((),):
             button = Gtk.ToggleButton(label=t(key))
             button.connect('toggled', self._on_wish_toggled, wish)
             wish_box.pack_start(button, False, False, 0)
