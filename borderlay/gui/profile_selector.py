@@ -90,11 +90,11 @@ class VisualProfileSelector(Gtk.Box):
             next_x = cur_x + zw
             kind = z['kind']
             zy = z_to_y(z['z'])
-            if kind == '__community_hidden__':
+            if kind == 'bevel_out':
                 pts.append((cur_x + zw * 0.25, (prev_y + zy) * 0.5))
                 pts.append((next_x, zy))
                 prev_y = zy
-            elif kind == '__community_hidden__':
+            elif kind == 'bevel_in':
                 pts.append((cur_x + zw * 0.55, (prev_y + zy) * 0.55))
                 pts.append((next_x, zy))
                 prev_y = zy
@@ -166,10 +166,10 @@ class VisualProfileSelector(Gtk.Box):
         self._set_prop('profil_preset', p_key)
         if p_key in config.BUILTIN_PATTERNS:
             self._set_prop('custom_zones', config.BUILTIN_PATTERNS[p_key])
-        if p_key == '__community_hidden__':
+        if p_key == 'logo_classic':
             self._set_prop('eckenradius_aussen', 0)
             self._set_prop('eckenradius_innen', 0)
-        elif p_key == '__community_hidden__':
+        elif p_key == 'atelier_look':
             self._set_prop('eckenradius_aussen', 84)
             self._set_prop('eckenradius_innen', 0)
         elif p_key != 'custom':

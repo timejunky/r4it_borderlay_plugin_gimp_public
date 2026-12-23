@@ -28,7 +28,7 @@ class SwatchTextureArtist:
             return
         if mat_key in ():
             cr.set_source_rgba(0.05, 0.05, 0.04, 0.55)
-            step = 5 if mat_key != 'shagreen' else 4
+            step = 5 if mat_key != '__community_hidden__' else 4
             radius = 1.6 if mat_key == '__community_hidden__' else 1.0
             for py in range(int(oy) + 3, sz, step):
                 shift = 2 if py // step % 2 == 0 else 0
@@ -72,7 +72,7 @@ class SwatchTextureArtist:
             cr.line_to(ox + 28, oy + 4)
             cr.stroke()
             return
-        if mat_key == 'malachite':
+        if mat_key == '__community_hidden__':
             for i, gy in enumerate(range(int(oy), sz, 5)):
                 cr.set_source_rgba(0.05, 0.28, 0.16, 0.55 if i % 2 == 0 else 0.28)
                 cr.rectangle(ox, gy, sz - ox, 2.4)
@@ -105,7 +105,7 @@ class SwatchTextureArtist:
             cr.close_path()
             cr.fill()
             return
-        if mat_key == 'pewter':
+        if mat_key == '__community_hidden__':
             cr.set_source_rgba(0.25, 0.28, 0.24, 0.45)
             for py in range(int(oy) + 3, sz, 4):
                 for px in range(int(ox) + 3, sz, 4):
@@ -134,7 +134,7 @@ class SwatchTextureArtist:
                 cr.line_to(cx, cy)
                 cr.close_path()
                 cr.fill()
-            sparks = {'carnelian': ((1.0, 0.55, 0.2, 0.85), (1.0, 0.85, 0.6, 0.55))}.get(mat_key, ((1.0, 1.0, 1.0, 0.9), (0.9, 0.95, 1.0, 0.6)))
+            sparks = {}.get(mat_key, ((1.0, 1.0, 1.0, 0.9), (0.9, 0.95, 1.0, 0.6)))
             for rgba, px, py, radius in ((sparks[0], ox + 14, oy + 14, 1.7), (sparks[1], ox + 27, oy + 20, 1.3), (sparks[0], ox + 20, oy + 31, 1.1)):
                 cr.set_source_rgba(*rgba)
                 cr.arc(px, py, radius, 0, 2.0 * math.pi)
@@ -185,7 +185,7 @@ class SwatchTextureArtist:
             cr.close_path()
             cr.fill()
             return
-        if mat_key == 'schwarzchrom':
+        if mat_key == '__community_hidden__':
             cr.set_source_rgba(0.02, 0.03, 0.05, 0.62)
             cr.rectangle(ox, oy, sz - ox, sz - oy)
             cr.fill()
@@ -199,7 +199,7 @@ class SwatchTextureArtist:
             return
         if mat_key in ():
             cr.set_line_width(1.1 if mat_key == '__community_hidden__' else 0.9)
-            for i in range(-14, sz, 2 if mat_key == 'edelstahl' else 3):
+            for i in range(-14, sz, 2 if mat_key == '__community_hidden__' else 3):
                 if i % 4 == 0:
                     cr.set_source_rgba(1.0, 1.0, 1.0, 0.36)
                 else:
@@ -208,7 +208,7 @@ class SwatchTextureArtist:
                 cr.line_to(ox + i + 30, oy)
                 cr.stroke()
             return
-        if mat_key == 'titan':
+        if mat_key == '__community_hidden__':
             cr.set_source_rgba(0.06, 0.09, 0.16, 0.34)
             cr.rectangle(ox, oy, sz - ox, sz - oy)
             cr.fill()

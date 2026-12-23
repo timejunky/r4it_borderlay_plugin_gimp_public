@@ -109,11 +109,11 @@ class ProfileCrossSectionWidget(Gtk.DrawingArea):
     @staticmethod
     def _zone_outline(kind, cur_x, zone_w, next_x, prev_y, zone_y, base_y):
         points = [(cur_x, base_y), (cur_x, prev_y)]
-        if kind == '__community_hidden__':
+        if kind == 'bevel_out':
             points.append((cur_x + zone_w * 0.25, (prev_y + zone_y) * 0.5))
             points.append((next_x, zone_y))
             end_y = zone_y
-        elif kind == '__community_hidden__':
+        elif kind == 'bevel_in':
             points.append((cur_x + zone_w * 0.55, (prev_y + zone_y) * 0.55))
             points.append((next_x, zone_y))
             end_y = zone_y
@@ -186,7 +186,7 @@ class ProfileCrossSectionWidget(Gtk.DrawingArea):
         cr.restore()
         if not is_plate:
             return
-        plate_mat = 'inlay' if center_mode == '__community_hidden__' else 'main'
+        plate_mat = 'inlay' if center_mode == 'inlay_well' else 'main'
         _shadow, mid, light, peak = self._resolve_stops_for_zone_mat(plate_mat)
         alpha_mul = max(0.08, min(1.0, float(plate_opacity_pct) / 100.0))
         cr.rectangle(cur_x, plate_y, plate_w, plate_h)

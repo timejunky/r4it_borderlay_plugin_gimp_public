@@ -120,7 +120,7 @@ def _reading(cfg) -> str:
         fade_pct = int(cfg.get_property('rot_fade_steps'))
         until = int(cfg.get_property('rot_cycle_until'))
         names = {'sweep': 'Von–bis', 'until': 'Bis Winkel', 'offset': 'Wiederholung', 'cycle': 'Fading-Zyklus'}
-        fade_name = 'ohne Fading' if fade_pct <= 0 else 'End Transparency' if fade == '__community_hidden__' else 'Fading Steps'
+        fade_name = 'ohne Fading' if fade_pct <= 0 else 'End Transparency' if fade == 'end_target' else 'Fading Steps'
         text = f'{names.get(kind, kind)}, {fade_name}, {fade_pct} %. Start {start}°, Ende {end}°, Schritt {step}°.'
         if kind == 'until':
             text += f' Ziel {until}°.'

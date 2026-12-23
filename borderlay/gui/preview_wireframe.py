@@ -29,10 +29,10 @@ class SelectionWireframePreviewer:
             profile_preset = str(cls._get_prop(cfg, 'profil_preset', 'stamped_plate') or 'stamped_plate')
             outer_r = max(0, int(cls._get_prop(cfg, 'eckenradius_aussen', 64)))
             inner_r = max(0, int(cls._get_prop(cfg, 'eckenradius_innen', 0)))
-            if profile_preset == '__community_hidden__':
+            if profile_preset == 'logo_classic':
                 outer_r = 0
                 inner_r = 0
-            elif profile_preset == '__community_hidden__':
+            elif profile_preset == 'atelier_look':
                 inner_r = 0
             eff_rot = int(cls._get_prop(cfg, 'shape_rotation', 0))
             shape_pivot = str(cls._get_prop(cfg, 'shape_pivot', 'center') or 'center')

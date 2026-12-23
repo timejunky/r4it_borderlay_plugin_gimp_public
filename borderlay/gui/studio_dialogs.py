@@ -500,5 +500,5 @@ class StudioInfoDialogs:
             chosen_lang = lang_combo.get_active_id()
             if chosen_lang:
                 set_language(chosen_lang)
-            save_metadata_settings({**{key: entry.get_text() for key, entry in entries.items()}})
+            save_metadata_settings({'apply_defaults': apply_chk.get_active(), 'preserve_existing': preserve_chk.get_active(), **{key: entry.get_text() for key, entry in entries.items()}})
         dlg.destroy()

@@ -65,10 +65,10 @@ class SimpleProfileAndFinishHelper:
         self._set_prop('profil_preset', p_key)
         if p_key in config.BUILTIN_PATTERNS:
             self._set_prop('custom_zones', config.BUILTIN_PATTERNS[p_key])
-        if p_key == '__community_hidden__':
+        if p_key == 'logo_classic':
             self._set_prop('eckenradius_aussen', 0)
             self._set_prop('eckenradius_innen', 0)
-        elif p_key == '__community_hidden__':
+        elif p_key == 'atelier_look':
             self._set_prop('eckenradius_aussen', 84)
             self._set_prop('eckenradius_innen', 0)
         elif int(self._get_prop('eckenradius_aussen', 84)) == 0:

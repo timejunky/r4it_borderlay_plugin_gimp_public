@@ -111,7 +111,7 @@ class MaterialSwatchGallery(Gtk.Box):
         if mat in ():
             return True
         c_mode = str(self._get_prop('innen_modus', 'transparent') or 'transparent')
-        if c_mode == '__community_hidden__':
+        if c_mode == 'inlay_well':
             return True
         preset = str(self._get_prop('profil_preset', 'stamped_plate') or 'stamped_plate')
         dsl = str(self._get_prop('custom_zones', '') or '')
